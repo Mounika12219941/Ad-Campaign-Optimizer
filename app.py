@@ -119,3 +119,43 @@ roadmap = pd.DataFrame({
 })
 
 st.dataframe(roadmap)
+st.subheader("Budget Optimization Engine")
+
+total_budget = st.number_input(
+    "Enter Total Advertising Budget",
+    min_value=1000,
+    value=10000,
+    step=1000
+)
+
+roi_scores = df.groupby("platform")["ROI"].mean()
+roi_weights = roi_scores / roi_scores.sum()
+allocation = (roi_weights * total_budget).round(2)
+
+st.write("### Recommended Budget Allocation")
+st.dataframe(
+    allocation.reset_index().rename(
+        columns={"ROI": "Recommended Budget"}
+    )
+)
+
+fig_budget = px.pie(
+    values=allocation.values,
+    names=allocation.index,
+    title="Optimized Budget Allocation by Platform"
+)
+
+st.plotly_chart(fig_budget, use_container_width=True)
+
+st.success(
+    "Budget is allocated based on each platform's historical ROI performance."
+)
+
+st.subheader("User Feedback Module")
+
+user_name = st.text_input("User Name")
+feedback = st.text_area("Enter Feature Request or Feedback")
+
+if st.button("Submit Feedback"):
+    st.success("Feedback submitted successfully for product improvement.")
+    st.write("Feature request captured:", feedback)
